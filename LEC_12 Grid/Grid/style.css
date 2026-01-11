@@ -1,0 +1,25 @@
+.container{
+    border: 2px solid black;
+    display: grid;
+    /* grid-template-columns: 100px 200px 300px auto; */
+    /* grid-template-columns: repeat(3,100px) auto; */
+    grid-template-columns: repeat(3,1fr); /* 1fr - > 1fration/3 */
+    /* grid-template-rows: 100px 200px 300px auto; */
+    grid-template-rows: repeat(3,100px) auto;
+    
+}
+
+.c{
+    /* height: 100px; */
+    /* width: 100px; */
+    border: 2px solid red;
+}
+.child1{
+    grid-column: 1/2;
+    /* grid-row: 1/-1; */
+    grid-row: 1/-2;
+}
+.child4{
+    grid-column: 2/2;
+    grid-row: 1/5;
+}

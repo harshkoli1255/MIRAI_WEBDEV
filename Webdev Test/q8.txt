@@ -1,0 +1,12 @@
+Position is used to position the element by using the position properties like, top, bottom, left, and right
+
+=> There are 4 Types of position in CSS relative, absolute, fixed, sticky
+
+-> Relative -> By using position relative we can position the (top, left, bottom, right) element, relative to its original position.
+
+-> absolute -> By using position relative we can position the (top, left, bottom, right) element, relative to its nearest ansestor and by giving the nearest ansestor position relative.
+
+-> fixed -> using position fixed we can fix the element from -> top, bottom, left, right what ever value is given to the element, and the element continue to be remain in the fixed position.
+
+-> stick -> In position sticky whatever the position is given to the element if element reach to the set specific position then that element reamin stick from that position.
+

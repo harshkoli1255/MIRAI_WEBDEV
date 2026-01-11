@@ -1,0 +1,48 @@
+.parent{
+    max-width: 1180px;
+    border: 2px solid greenyellow;
+    margin: 24px auto;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.c1, .c2{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-radius: 6px;
+    padding: 12px;
+    box-sizing: border-box;
+    margin: 12px 0;
+}
+
+.c1{    
+    border: 2px solid red;
+}
+.c2{
+    border: 2px solid rgb(8, 75, 200);
+    flex-direction: row;
+}
+
+.side-img{
+    width: 33%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.text{
+    width: 67%;
+}
+
+@media (max-width: 720px){
+    .c1, .c2{
+        flex-direction: column;
+        text-align: left;
+        gap: 8px;
+    }
+    .side-img, .text{ 
+        width: 100%; 
+    }
+}

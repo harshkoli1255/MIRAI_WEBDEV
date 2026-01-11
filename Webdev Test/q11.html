@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FlipKart - Card</title>
+	<style>
+		*{
+			margin: 0;
+			padding: 0;
+		}
+		body{
+			height: 100vh;
+			width: 100vw;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.container {
+		    height: 400px;
+		    width: 1148px;
+		    border: 2px solid black;
+		    display: flex;
+		    justify-content: space-around;
+		    align-items: center;
+		    padding: 20px;
+		}
+		.moble-container {
+		    display: flex;
+		    justify-content: space-between;
+		    align-items: self-start;
+		    /* border: 2px solid #4a24ff; */
+		    height: 420px;
+		    width: 293px;
+		    flex-direction: column;
+			padding: 5px;
+		}
+
+		.mobile-image{
+		    height: 92%;
+		    background-color: #66cca1;
+		    width: 100%;
+		    /* border: 2px solid #5fb993; */
+		    box-shadow: 0 0 10px #3330306b;
+		}
+
+		.mobile-name{
+			font-family: sans-serif;
+		}
+
+		.checkbox{
+			border: 2px solid green;
+		}
+
+		.mobile-details{
+		    /*border: 2px solid greenyellow;*/
+		    height: 417px;
+	        width: 660px;
+		    padding-right: 8px;
+		    padding-left: 8px;
+		    display: flex;
+		    align-items: center;
+		    flex-direction: column;
+		}
+		.mobileInfo{
+			width: 100%;
+			height: 15%;
+			/*border: 2px solid black;*/
+		}
+		.mobile-name{
+			width: 94%;
+			padding-left: 20px;
+			padding-right: 20px;
+			font-weight: bolder;
+			font-size: 17px;
+		}
+
+		.mobile-rating{
+		    width: 94%;
+		    /* border: 2px solid red; */
+		    height: 39px;
+		    display: flex;
+		    /* justify-content: space-between; */
+		    padding-left: 20px;
+		    padding-right: 20px;
+		    align-items: center;
+		    gap: 3%;
+		}
+		.rating{
+			height: 78%;
+		    width: 60px;
+		    background-color: #516f24;
+		    display: flex;
+		    justify-content: center;
+		    align-items: center;
+		    border-radius: 2px;
+		    font-weight: bolder;
+		}
+
+		.rating span{
+		    color: white;
+		    font-family: system-ui;
+		    font-size: 15px;
+		}
+
+		.crating span{
+			color: #0000008a;
+		    font-family: ui-monospace;
+		}
+
+		.mobileDetails{
+		    display: flex;
+		    flex-direction: column;
+		    gap: 25px;
+		    width: 100%;
+		    margin-top: 40px;
+		    /*padding-right: 8px;*/
+    		padding-left: 8px;
+		}
+		.mobileDetails span{
+			color: black;
+			font-family: system-ui;
+		}
+		.prices {
+		    border: 2px solid black;
+		    height: 414px;
+		    width: 376px;
+		}
+		.price-d1 {
+			width: 100%;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<div class="moble-container">
+			<div class="mobile-image"></div>
+
+			<div class="checkbox">
+				<label for="checkbox">
+					<input type="checkbox" id="checkbox">
+					Add to Compare
+				</label>
+			</div>
+		</div>
+
+		<div class="mobile-details">
+			<div class="mobileInfo">
+				<div class="mobile-name">
+					<span>realme P3x 5G (Midnight Blue, 128 GB)</span>
+				</div>
+				<div class="mobile-rating">
+					<div class="rating">
+						<span>4.4</span>
+					</div>
+					<div class="crating">
+						<span>56,826 Ratings & 2087 Reviews</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="mobileDetails">
+				<span>* 6GB RAM | 128 GB ROM</span>
+				<span>* 17.07 cm (6.72inch) Full HD Display</span>
+				<span>* 50MP Rear Camera | 8MP Front Camera</span>
+				<span>* 6000 mAh Battery</span>
+				<span>* Dimensity 6400 Processor</span>
+				<span>* 1 Year Manufacturer Warranty for Devices </span>
+			</div>
+		</div>
+
+		<div class="prices">
+			<div class="price-d1">
+				<span>Rs. 11,499</span>
+				<span>Assured</span>
+			</div>
+			<div class="price-d2">
+				<div class="discount">
+					<span>Rs. 16,999</span>
+					<span>32% off</span>
+				</div>
+				<div class="deal">
+					<span>Hot Deal</span>
+				</div>
+				
+				<div class="price-d3">
+					<span>Upto Rs.10,350 off on Exchange</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

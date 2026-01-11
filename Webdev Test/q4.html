@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Balldrop Animation</title>
+	<style>
+		*{
+			margin: 0;
+			padding: 0;
+		}
+		body{
+			height: 100vh;
+			width: 100vw;
+			display: flex;
+			align-items: center;
+			flex-direction: column;
+			justify-content: center;
+		}
+		.bx{
+			height: 480px;
+			width: 150px;
+			/*border: 2px solid black;*/
+			display: flex;
+			justify-content: center;
+		}
+
+		.ball{
+			height: 120px;
+			width: 120px;
+			background: greenyellow;
+			border-radius: 50%;
+			animation: balldrop 0.8s cubic-bezier(0.34, 0.03, 0.86, 0.75) infinite alternate-reverse;
+		}
+
+
+
+		@keyframes balldrop {
+			0%{
+				transform: translateY(0px);
+			}
+
+
+			100%{
+				transform: translateY(380px);
+				height: 120px;
+			}
+		}
+
+		.ground{
+			height: 10px;
+    		width: 400px;
+			border-radius: 5px;
+			background: #dadada;
+			position: relative;
+			top: 20px;
+		}
+
+
+	</style>
+</head>
+<body>
+	<div class="bx">
+		<div class="ball"></div>
+	</div>
+	<div class="ground"></div>
+</body>
+</html>

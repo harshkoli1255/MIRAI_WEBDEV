@@ -1,0 +1,7 @@
+background image cover
+=> By using backgroud image cover propery the image will cover the whole element.
+
+it will not show the complete image inside the element.
+
+in background image contain
+=> By using background image contain property it will show the complete image it will and image will not cover the complete element

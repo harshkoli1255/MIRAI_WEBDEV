@@ -1,0 +1,26 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    height: 100vh;
+    width: 100vw;
+}
+
+#box{
+    height: auto;
+    width: 150px;
+    background-color: rgba(59, 53, 230, 0.664);
+    display: flex;
+    justify-content: space-around;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px;
+}
+.newButton {
+    margin-top: 4px;
+    width: 80px;
+    height: 32px;
+}

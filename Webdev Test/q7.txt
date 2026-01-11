@@ -1,0 +1,14 @@
+
+Class
+
+=> If any element given a class for exmaple "<div class="class1"></div>" then there can be an multi elemement containing the same class name -> "class1"
+
+=> and the priority of class is lower then the ID
+
+
+
+ID
+
+=> In an Webpage if any element given a ID for example "<div id="id1"></div>" there there will be no more then one element containing the same id name -> "id1".
+
+=> and,the  priority of ID is greater then the class.

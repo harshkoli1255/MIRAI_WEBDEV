@@ -1,0 +1,7 @@
+px -> using the size of the element increase with the set px and it is an absolute length unit
+
+em -> using the em the size of the elemet will increase releative to its parent element
+
+rem - >using the em the size of the elemet will increase releative to root element which is html
+
+% -> % it is a relative unit if 4% is set to the element then the element will cover that 4% of the parent element

@@ -1,0 +1,28 @@
+/* *{
+    background: aqua;
+
+} */
+.Tufani{
+    background: yellow;
+}
+
+.bioData{
+    border: 2px solid black;
+    background: aqua;
+}
+
+#name{
+    color: pink;
+    background: brown;
+}
+.info{
+    background-color: azure;
+}
+
+
+/* Priority
+1. Inline
+2. #id
+3. .class 
+4. tag
+5. Universal (*) */

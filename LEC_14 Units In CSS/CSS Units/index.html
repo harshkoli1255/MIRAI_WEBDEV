@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .parent{
+            font-size: 40px;
+            width: 40vw;
+            height: 40vh;
+            border: 2px solid black;
+        }
+        .child{
+            width: 30vw;
+            height: 30vh;
+            border: 2px solid red;
+            /* font-size: 1.5em; Relative to its parent -> parent*/
+            font-size: 1.5rem; /*Relative to its root element -> html*/
+        }
+    </style>
+</head>
+<body>
+    <div class="parent">
+        <p>Complete your notes guys</p>
+        <div class="child">
+            <p class="c1">Harsh</p>
+            <p>Kartik</p>
+            <p>Piyush</p>
+            <p>Sarthak</p>
+            <p>Rudra</p>
+        </div>
+    </div>
+</body>
+</html>

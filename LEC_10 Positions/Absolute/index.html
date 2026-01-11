@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .g1{
+            border: 2px solid black;
+            background-color: blue;
+            /* position: sticky;  it don't  */
+            position: relative;
+        }
+        .p1{
+            border: 2px solid red;
+            background-color: aliceblue;
+            position: relative;
+        }
+        .c1{
+            border: 2px solid blueviolet;
+            background-color: #78cd5d;
+            position: relative;
+        }
+        h1{
+            border: 2px solid yellow;
+            width: 400px;
+            margin: 0px;
+            position: absolute;
+            left: 20%;
+            top: 5%;
+
+        }
+    </style>
+</head>
+<body>
+    <div class="g1">
+        Grand Parent
+        <div class="p1">
+            parent
+            <div class="c1">
+                child
+                <h1>Harsh Koli</h1>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

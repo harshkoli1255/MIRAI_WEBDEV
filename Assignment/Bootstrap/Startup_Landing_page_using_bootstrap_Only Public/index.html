@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Startup Landing Page</title>
+    <!-- TODO: Add Bootstrap CSS link here -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <style>
+        body {
+            scroll-behavior: smooth;
+        }
+
+        .hero {
+            background: linear-gradient(to right, #007bff, #6610f2);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            color: #007bff;
+        }
+
+        .pricing-card {
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            background: #111;
+            color: white;
+            padding: 40px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary position-sticky top-0">
+        <!-- TODO: Add Bootstrap navbar classes here -->
+        <div class="container">
+            <!-- TODO: Add container class -->
+            <a href="#" class="text-decoration-none fw-semibold fs-3 navbar-brand text-primary">MyStartup</a>
+
+            <div class="collapse navbar-collapse d-flex justify-content-end">
+                <!-- TODO: Add collapse + navbar-collapse classes -->
+                <ul class="navbar-nav">
+                    <!-- TODO: Add navbar-nav classes -->
+                    <li class="p-2">
+                        <a href="#features" class="text-decoration-none fs-5 text-body-tertiary me-2">Features</a>
+                    </li>
+                    <li class="p-2">
+                        <a href="#pricing" class="text-decoration-none fs-5 text-body-tertiary me-2">Pricing</a>
+                    </li>
+                    <li class="p-2">
+                        <a href="#contact" class="text-decoration-none fs-5 text-body-tertiary me-2">Contact</a>
+                    </li>
+                </ul>
+                <a href="#contact"
+                    class="text-decoration-none fs-5 bg-primary text-white border rounded-3 py-2 px-3">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container d-flex justify-content-center align-items-center flex-column">
+            <!-- TODO: Add container class -->
+            <h1 class="fw-bold display-1">Build. Launch. Grow.</h1>
+            <p class="mt-2 fs-5 text-white-50">
+                The perfect platform to grow your business online with ease.
+            </p>
+            <a href="#pricing"
+                class="text-decoration-none fs-5 bg-light text-black border rounded-3 py-2 px-3 fs-5 mt-4">View
+                Pricing</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="my-5">
+        <div>
+            <!-- TODO: Add container + text-center classes -->
+            <h2 class="text-center fw-bold fs-2">Powerful Features</h2>
+            <div class="d-flex justify-content-around align-items-center mx-auto">
+                <!-- TODO: Add row and spacing classes -->
+                <div class="col-3">
+                    <!-- TODO: Add column class (col-md-4) -->
+                    <div>
+                        <!-- TODO: Add card class -->
+                        <div class="d-flex justify-content-center align-items-center flex-column text-center">
+                            <!-- TODO: Add card-body class -->
+                            <div class="feature-icon">⚡</div>
+                            <h5>Fast & Reliable</h5>
+                            <p>
+                                Our platform ensures speed and stability for your business
+                                growth.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <!-- TODO: Add column class -->
+                    <div>
+                        <div class="d-flex justify-content-center align-items-center flex-column text-center">
+                            <div class="feature-icon">🔒</div>
+                            <h5>Secure by Design</h5>
+                            <p>We use the latest encryption and data protection methods.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <!-- TODO: Add column class -->
+                    <div>
+                        <div class="d-flex justify-content-center align-items-center flex-column text-center">
+                            <div class="feature-icon">🌍</div>
+                            <h5>Global Reach</h5>
+                            <p>
+                                Expand your services worldwide effortlessly with our tools.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="my-5">
+        <div class="container text-center">
+            <!-- TODO: Add container + text-center -->
+            <h2 class="fw-bold">Simple Pricing</h2>
+            <div class="d-flex justify-content-between align-items-center my-5 row">
+                <!-- TODO: Add row and justify-content-center -->
+                <div class="col-md-4">
+                    <!-- TODO: Add column (col-md-4) -->
+                    <div
+                        class="pricing-card border-black border border-1 rounded-2 px-3 py-4 d-flex justify-content-center flex-column align-items-center">
+                        <!-- TODO: Add card padding -->
+                        <h4 class="fw-bold">Basic</h4>
+                        <div class="prices_box d-flex">
+                            <span class="fs-1 fw-bold">$9</span>
+                            <span class="fs-6 fw-semibold text-secondary mt-4">/mo</span>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check text-primary fs-3"></i>1 Project</li>
+                            <li>
+                                <i class="bi bi-check text-primary fs-3"></i>Basic Analytics
+                            </li>
+                            <li>
+                                <i class="bi bi-check text-primary fs-3"></i>Email Support
+                            </li>
+                        </ul>
+                        <a href="#"
+                            class="border border-primary rounded-2 text-decoration-none py-2 d-flex justify-content-center align-items-center w-100">Choose
+                            Plan</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div
+                        class="pricing-card border border-2 border-primary rounded-2 px-3 py-4 d-flex justify-content-center flex-column align-items-center">
+                        <!-- TODO: Add border-primary and highlight -->
+                        <h4 class="fw-bold text-primary">Pro</h4>
+                        <div class="prices_box d-flex">
+                            <span class="fs-1 fw-bold">$29</span>
+                            <span class="fs-6 fw-semibold text-secondary mt-4">/mo</span>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li>
+                                <i class="bi bi-check text-primary fs-3"></i>10 Projects
+                            </li>
+                            <li>
+                                <i class="bi bi-check text-primary fs-3"></i>Advanced
+                                Analytics
+                            </li>
+                            <li>
+                                <i class="bi bi-check text-primary fs-3"></i>24/7 Support
+                            </li>
+                        </ul>
+                        <a href="#"
+                            class="border border-primary rounded-2 text-decoration-none py-2 bg-primary text-white d-flex justify-content-center align-items-center w-100">Choose
+                            Plan</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div
+                        class="pricing-card border-black border border-1 rounded-2 px-3 py-4 d-flex justify-content-center flex-column align-items-center">
+                        <h4 class="fw-bold">Enterprise</h4>
+                        <div class="prices_box d-flex">
+                            <span class="fs-1 fw-bold">$99</span>
+                            <span class="fs-6 fw-semibold text-secondary mt-4">/mo</span>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li>
+                                <i class="bi bi-check text-primary fs-3"></i>Unlimited
+                                Projects
+                            </li>
+                            <li>
+                                <i class="bi bi-check text-primary fs-3"></i>Dedicated Manager
+                            </li>
+                            <li>
+                                <i class="bi bi-check text-primary fs-3"></i>Custom Solutions
+                            </li>
+                        </ul>
+                        <a href="#"
+                            class="border border-primary rounded-2 text-decoration-none py-2 d-flex justify-content-center align-items-center w-100">Choose
+                            Plan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container text-center">
+            <!-- TODO: Add container + text-center -->
+            <h2>Contact Us</h2>
+            <p class="fs-5 text-secondary">
+                We’d love to hear from you. Get in touch for demo or support.
+            </p>
+            <div class="row d-flex justify-content-center">
+                <!-- TODO: Add row + justify-content-center -->
+                <div class="col-md-6">
+                    <!-- TODO: Add column (col-md-6) -->
+                    <form class="mb-4">
+                        <!-- TODO: Add Bootstrap form styles -->
+                        <div>
+                            <input type="text" placeholder="Your Name" class="form-control my-3" />
+                        </div>
+                        <div>
+                            <input type="email" placeholder="Your Email" class="form-control my-3" />
+                        </div>
+                        <div>
+                            <textarea rows="4" placeholder="Your Message" class="form-control my-3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <!-- TODO: Add container + text-center -->
+            <p>© 2025 MyStartup. All rights reserved.</p>
+            <small>Built with ❤️ using Bootstrap 5</small>
+        </div>
+    </footer>
+
+    <!-- TODO: Add Bootstrap JS link here -->
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

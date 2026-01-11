@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NAVRAS — Smart Accident Detection & Emergency Response</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+<style>
+:root{--bg:#0b1220;--bg-soft:#0f1830;--card:#121a2f;--accent:#4CAF50;--accent-soft:#7ee081;--text:#ffffff;--muted:#9fb3c8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#0e1733);color:var(--text)}
+header{padding:48px 20px;text-align:center;background:linear-gradient(180deg,#0b1220,#0f1830);border-bottom:1px solid rgba(255,255,255,.06)}
+header h1{font-size:36px;letter-spacing:.5px}
+header p{max-width:720px;margin:8px auto 0;color:var(--muted)}
+header nav a{text-decoration:none;font-weight:500}
+#sim{width:100%;max-width:1100px;height:560px;margin:24px auto;position:relative;background:linear-gradient(#87CEEB,#cce7ff);border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#world{position:absolute;left:0;top:0;width:2400px;height:100%;transition:transform .4s ease}
+#road{position:absolute;bottom:0;width:100%;height:160px;background:#1e1e1e}
+#road-lines{position:absolute;bottom:80px;width:100%;height:20px;background:repeating-linear-gradient(90deg,transparent 0 40px,#fff 40px 80px)}
+.road-move{animation:move .6s linear infinite}
+@keyframes move{from{background-position:0}to{background-position:-80px}}
+#car{position:absolute;bottom:160px;left:-120px;width:90px;height:45px;background:#e53935;border-radius:6px}
+
+/* Smoke effect */
+#smoke{position:absolute;left:0;top:0;pointer-events:none}
+.smoke-puff{position:absolute;width:22px;height:22px;background:rgba(200,200,200,0.6);border-radius:50%;filter:blur(4px);animation:smoke 2.5s ease-out forwards}
+@keyframes smoke{from{transform:translateY(0) scale(0.6);opacity:.7}to{transform:translateY(-60px) scale(1.4);opacity:0}}
+#ambulance{position:absolute;bottom:160px;left:1100px;width:140px;height:60px;display:none;z-index:10}
+#ambulance .body{position:absolute;inset:0;background:#fff;border-radius:10px;border:3px solid #d32f2f}
+#ambulance .door{position:absolute;right:8px;top:6px;width:18px;height:48px;background:#eee;transform-origin:right center;transition:transform .5s}
+#ambulance .wheel{position:absolute;bottom:-8px;width:18px;height:18px;background:#111;border-radius:50%}
+#ambulance .wheel.left{left:12px}
+#ambulance .wheel.right{right:18px}
+#ambulance.moving .wheel{animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#victim{position:absolute;bottom:170px;left:390px;font-size:28px;display:none}
+#hospitalIcon{position:absolute;left:1600px;bottom:170px;font-size:42px;opacity:0;transition:opacity .6s,transform .6s}
+#hospitalIcon.show{opacity:1;transform:scale(1.2)}
+#device{position:absolute;top:20px;right:20px;width:260px;background:linear-gradient(180deg,#0f1830,#0b1220);color:#b2ffb2;border-radius:14px;padding:14px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#device span{font-weight:600}
+#gps{position:absolute;top:20px;left:20px;width:320px;height:260px;background:#0f1830;border-radius:14px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#gps::before{content:'Live Map';display:block;padding:8px 12px;color:var(--muted);font-size:12px}
+#map{width:100%;height:200px}
+.controls{text-align:center;margin:12px}
+button{padding:12px 20px;border:none;border-radius:10px;background:linear-gradient(180deg,var(--accent),#3fae46);color:#fff;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(76,175,80,.35);transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(76,175,80,.45)}
+button:disabled{cursor:not-allowed;filter:grayscale(.4) opacity(.7)}
+
+
+/* ================= MOBILE OPTIMIZATION ================= */
+@media (max-width: 900px){
+  header h1{font-size:28px}
+  header p{font-size:14px}
+
+  #sim{height:420px;border-radius:14px}
+  #device{width:200px;font-size:12px;top:12px;right:12px;padding:10px}
+  #gps{width:220px;height:200px;top:12px;left:12px}
+  #map{height:150px}
+
+  #ambulance{width:110px;height:48px}
+  #car{width:70px;height:36px}
+}
+
+@media (max-width: 600px){
+  header nav{display:none}
+
+  #sim{height:360px}
+
+  #device{
+    position:absolute;
+    top:auto;
+    bottom:10px;
+    right:10px;
+    width:calc(100% - 20px);
+    font-size:12px;
+  }
+
+  #gps{
+    position:absolute;
+    top:10px;
+    left:10px;
+    width:calc(100% - 20px);
+    height:180px;
+  }
+
+  .controls button{width:46%;font-size:14px}
+
+  section h2{font-size:22px}
+}
+
+@media (max-width: 400px){
+  #sim{height:300px}
+  #device{font-size:11px}
+}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>NAVRAS</h1>
+  <p>Next-generation Accident Vigilance & Rapid Assistance System</p>
+</header>
+
+<section id="problem" style="padding:50px 20px;max-width:1000px;margin:auto">
+  <h2>Problem Statement</h2>
+  <p style="color:var(--muted)">In many road accidents, emergency response is delayed due to late reporting, unclear location information, and manual coordination between services. These delays often result in preventable loss of life, especially during the critical first few minutes after an accident.</p>
+</section>
+
+<section id="solution" style="padding:60px 20px;max-width:1100px;margin:auto">
+  <h2>How NAVRAS Solves Delayed Emergency Response</h2>
+  <p style="color:var(--muted);max-width:900px">NAVRAS eliminates human dependency during emergencies by automating accident detection, location capture, ambulance dispatch, and routing—ensuring rapid and reliable emergency response.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:28px">
+    <div style="background:var(--card);padding:22px;border-radius:16px"><h3>Automatic Detection</h3><p style="color:var(--muted)">Severe impacts are detected instantly without waiting for victim or bystander input.</p></div>
+    <div style="background:var(--card);padding:22px;border-radius:16px"><h3>Location Lock</h3><p style="color:var(--muted)">GPS coordinates are captured and locked at the moment of impact.</p></div>
+    <div style="background:var(--card);padding:22px;border-radius:16px"><h3>Fast Dispatch</h3><p style="color:var(--muted)">The nearest ambulance is automatically dispatched, minimizing response time.</p></div>
+    <div style="background:var(--card);padding:22px;border-radius:16px"><h3>Live Routing</h3><p style="color:var(--muted)">Real-time routing ensures the fastest path to the victim and hospital.</p></div>
+  </div>
+</section>
+
+<section id="demo" style="padding:40px 0;text-align:center">
+  <h2 style="margin-bottom:6px">Live Prototype Demo</h2>
+  <p style="color:#9fb3c8;margin-bottom:20px">End-to-end accident detection, ambulance dispatch, and hospital delivery simulation</p>
+  <div id="sim">
+  <div id="world">
+    <div id="road"><div id="road-lines"></div></div>
+    <div id="car"></div>
+    <div id="smoke"></div>
+    <div id="ambulance">
+      <div class="body"><div class="door"></div></div>
+      <div class="wheel left"></div>
+      <div class="wheel right"></div>
+    </div>
+    <div id="victim">🧍</div>
+    <div id="hospitalIcon">🏥</div>
+  </div>
+  <div id="device">
+    Speed: <span id="speed">0</span> km/h<br>
+    Status: <span id="status">Idle</span><br>
+    <span id="liveDist"></span>
+  </div>
+  <div id="gps"><div id="map"></div></div>
+</div>
+  <div class="controls">
+  <button id="startBtn">Start Simulation</button>
+  <button id="replayBtn" style="margin-left:8px;background:#607d8b">Replay</button>
+</div>
+
+</section>
+
+<section id="solution" style="padding:60px 20px;max-width:1100px;margin:auto">
+  <h2>How NAVRAS Solves Delayed Emergency Response</h2>
+  <p style="color:var(--muted);max-width:900px">In real-world accidents, valuable minutes are often lost due to delayed reporting, uncertainty about location, and lack of coordination between responders. NAVRAS directly addresses these gaps by automating the entire emergency response pipeline.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:28px">
+    <div style="background:var(--card);padding:22px;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.35)">
+      <h3>Instant Accident Detection</h3>
+      <p style="color:var(--muted)">NAVRAS continuously monitors vehicle motion patterns. When a severe impact is detected, the system triggers immediately without waiting for human intervention.</p>
+    </div>
+    <div style="background:var(--card);padding:22px;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.35)">
+      <h3>Automatic Location Lock</h3>
+      <p style="color:var(--muted)">The exact accident location is captured and locked using GPS at the moment of impact, eliminating confusion or incorrect reporting.</p>
+    </div>
+    <div style="background:var(--card);padding:22px;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.35)">
+      <h3>Nearest Ambulance Dispatch</h3>
+      <p style="color:var(--muted)">NAVRAS automatically identifies and dispatches the nearest available ambulance, reducing manual call handling delays.</p>
+    </div>
+    <div style="background:var(--card);padding:22px;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.35)">
+      <h3>Real-Time Route & Tracking</h3>
+      <p style="color:var(--muted)">Live routing, distance tracking, and camera-synced visualization ensure responders reach the victim as quickly as possible.</p>
+    </div>
+  </div>
+</section>
+
+<section id="timeline" style="padding:60px 20px;max-width:1000px;margin:auto">
+  <h2>Workflow Timeline</h2>
+  <ol style="color:var(--muted);line-height:1.8">
+    <li>Accident occurs</li>
+    <li>Impact detected automatically</li>
+    <li>Location locked via GPS</li>
+    <li>Nearest ambulance dispatched</li>
+    <li>Ambulance reaches victim</li>
+    <li>Victim transported to hospital</li>
+  </ol>
+</section>
+
+<section id="features" style="padding:50px 20px;max-width:1000px;margin:auto">
+  <h2>Key Features</h2>
+  <ul style="color:var(--muted);line-height:1.8">
+    <li>Real-time visual simulation of emergency response</li>
+    <li>Camera-synced ambulance and map tracking</li>
+    <li>Replay-safe demo for evaluations</li>
+  </ul>
+</section>
+
+<section id="architecture" style="padding:50px 20px;max-width:1000px;margin:auto">
+  <h2>System Architecture</h2>
+  <p style="color:var(--muted)">NAVRAS integrates vehicle sensing, decision logic, visualization, and emergency response coordination into a unified system.</p>
+  <ul style="color:var(--muted);line-height:1.8">
+    <li>Vehicle-side impact sensing</li>
+    <li>Location and severity processing</li>
+    <li>Automated ambulance and hospital coordination</li>
+  </ul>
+</section>
+
+<section id="scope" style="padding:50px 20px;max-width:1000px;margin:auto">
+  <h2>Scope & Limitations</h2>
+  <ul style="color:var(--muted);line-height:1.8">
+    <li>Prototype-level simulation</li>
+    <li>Assumes GPS and network availability</li>
+    <li>Designed for future integration with real vehicle sensors</li>
+  </ul>
+</section>
+
+<section id="about" style="padding:40px 20px;max-width:1000px;margin:auto">
+  <h2>About NAVRAS</h2>
+  <p style="color:#cfd8dc">NAVRAS is a final-year engineering prototype designed to reduce emergency response time and improve situational awareness during road accidents.</p>
+</section>
+
+<footer style="padding:30px;text-align:center;color:#9fb3c8">
+  © 2025 NAVRAS • Final-Year Project & Hackathon Demo
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+<script>
+const car=document.getElementById('car');
+const amb=document.getElementById('ambulance');
+const victim=document.getElementById('victim');
+const world=document.getElementById('world');
+const roadLines=document.getElementById('road-lines');
+const speedEl=document.getElementById('speed');
+const statusEl=document.getElementById('status');
+const distEl=document.getElementById('liveDist');
+
+let pos=-120;
+let map=null, routeLine=null, ambMarker=null;
+let routeCoords=[];
+let isRunning=false;
+
+function startSim(){
+  if(isRunning) return;
+  isRunning=true;
+  startBtn.disabled=true;
+  startBtn.style.opacity='0.6';
+  statusEl.textContent='Driving';
+  const drive=setInterval(()=>{
+    pos+=4;
+    car.style.left=pos+'px';
+    speedEl.textContent='70';
+    if(pos>380){ clearInterval(drive); crash(); }
+  },30);
+}
+
+function crash(){
+  statusEl.textContent='CRASH';
+  victim.style.display='block';
+  createSmoke();
+  statusEl.textContent='CRASH';
+  victim.style.display='block';
+  showMap();
+  setTimeout(dispatchAmbulance,1000);
+}
+
+function showMap(){
+  document.getElementById('gps').style.display='block';
+  if(map) return;
+  map=L.map('map').setView([12.9716,77.5946],14);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+  L.marker([12.9716,77.5946]).addTo(map).bindPopup('Accident');
+  L.circleMarker([12.958,77.57],{color:'green'}).addTo(map).bindPopup('Hospital');
+  routeLine=L.polyline([], {color:'blue'}).addTo(map);
+  ambMarker=L.circleMarker([12.983,77.606],{color:'red'}).addTo(map);
+  setTimeout(()=>map.invalidateSize(),300);
+}
+
+function createSmoke(){
+  const smoke=document.getElementById('smoke');
+  smoke.innerHTML='';
+  const carRect=car.getBoundingClientRect();
+  const simRect=document.getElementById('sim').getBoundingClientRect();
+  const baseX=carRect.left-simRect.left+50;
+  const baseY=carRect.top-simRect.top;
+  for(let i=0;i<6;i++){
+    const puff=document.createElement('div');
+    puff.className='smoke-puff';
+    puff.style.left=(baseX+Math.random()*10)+'px';
+    puff.style.top=(baseY-10)+'px';
+    puff.style.animationDelay=(i*0.2)+'s';
+    smoke.appendChild(puff);
+  }
+}
+
+function dispatchAmbulance(){
+  statusEl.textContent='Ambulance Dispatched';
+  amb.style.display='block';
+  amb.classList.add('moving');
+  roadLines.classList.add('road-move');
+
+  L.Routing.control({
+    waypoints:[L.latLng(12.983,77.606),L.latLng(12.9716,77.5946)],
+    addWaypoints:false,
+    show:false
+  }).on('routesfound',e=>{
+    routeCoords=e.routes[0].coordinates;
+    animateToVictim();
+  }).addTo(map);
+}
+
+function animateToVictim(){
+  let i=0;
+  const startX=1100;
+  const endX=380;
+  function step(){
+    if(i>=routeCoords.length){ pickup(); return; }
+    const p=routeCoords[i];
+    ambMarker.setLatLng([p.lat,p.lng]);
+    routeLine.addLatLng([p.lat,p.lng]);
+    const t=i/(routeCoords.length-1);
+    const x=startX+(endX-startX)*t;
+    amb.style.left=x+'px';
+    world.style.transform=`translateX(${460-x}px)`;
+    distEl.textContent='Remaining: '+((routeCoords.length-i)*0.02).toFixed(2)+' km';
+    i++;
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function pickup(){
+  amb.classList.remove('moving');
+  roadLines.classList.remove('road-move');
+  amb.querySelector('.door').style.transform='rotateY(-70deg)';
+  setTimeout(()=>{
+    victim.style.display='none';
+    transport();
+  },800);
+}
+
+function transport(){
+  statusEl.textContent='Transporting';
+  amb.classList.add('moving');
+  roadLines.classList.add('road-move');
+  routeLine.setLatLngs([]);
+
+  const startX=380;
+  const endX=1600;
+
+  L.Routing.control({
+    waypoints:[L.latLng(12.9716,77.5946),L.latLng(12.958,77.57)],
+    addWaypoints:false,
+    show:false
+  }).on('routesfound',e=>{
+    routeCoords=e.routes[0].coordinates;
+    let i=0;
+    function step(){
+      if(i>=routeCoords.length){ arrive(); return; }
+      const p=routeCoords[i];
+      ambMarker.setLatLng([p.lat,p.lng]);
+      routeLine.addLatLng([p.lat,p.lng]);
+      const t=i/(routeCoords.length-1);
+      const x=startX+(endX-startX)*t;
+      amb.style.left=x+'px';
+      world.style.transform=`translateX(${460-x}px)`;
+      distEl.textContent='Remaining: '+((routeCoords.length-i)*0.03).toFixed(2)+' km';
+      i++;
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }).addTo(map);
+}
+
+function arrive(){
+  isRunning=false;
+  startBtn.disabled=false;
+  startBtn.style.opacity='1';
+  statusEl.textContent='Delivered';
+  amb.classList.remove('moving');
+  roadLines.classList.remove('road-move');
+  document.getElementById('hospitalIcon').classList.add('show');
+}
+
+function resetSim(){
+  isRunning=false;
+  startBtn.disabled=false;
+  startBtn.style.opacity='1';
+  // reset state
+  pos=-120;
+  car.style.left=pos+'px';
+  amb.style.display='none';
+  amb.style.left='1100px';
+  amb.classList.remove('moving');
+  amb.querySelector('.door').style.transform='rotateY(0deg)';
+  victim.style.display='none';
+  document.getElementById('hospitalIcon').classList.remove('show');
+  roadLines.classList.remove('road-move');
+  world.style.transform='translateX(0px)';
+  speedEl.textContent='0';
+  statusEl.textContent='Idle';
+  distEl.textContent='';
+
+  // reset map
+  if(routeLine) routeLine.setLatLngs([]);
+  if(ambMarker) ambMarker.setLatLng([12.983,77.606]);
+}
+
+const startBtn=document.getElementById('startBtn');
+const replayBtn=document.getElementById('replayBtn');
+
+startBtn.addEventListener('click',()=>{
+  resetSim();
+  startSim();
+});
+
+document.getElementById('replayBtn').addEventListener('click',()=>{
+  resetSim();
+  startSim();
+});
+</script>
+</body>
+</html>

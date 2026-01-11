@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Question 3</title>
+
+	<style>
+		*{
+			margin: 0;
+			padding: 0;
+		}
+		body{
+			height: 100vh;
+			width: 100vw;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+		.container{
+			height: 480px;
+			width: 800px;
+			border: 2px solid black;
+			display: flex;
+			align-items: center;
+			flex-direction: column;
+			padding-top: 15px;
+			padding-bottom: 15px;
+			justify-content: space-around;
+		}
+		.c1,.c2,.c3{
+			height: 130px;
+			width: 600px;
+			border: 2px solid black;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+		.circle-c1{
+			height: 80px;
+			width: 80px;
+			border-radius: 50%;
+			border: 2px solid black;
+			background: grey;
+		}
+		.c2,.c3{
+			justify-content: space-around;
+			align-items: center;
+			gap: 55%;
+		}
+		.box1,.box2{
+			height: 80px;
+			width: 100px;
+			background: grey;
+			border: 2px solid black;
+		}
+
+		.circle1-c3,.circle2-c3{
+			height: 80px;
+			width: 80px;
+			border-radius: 50%;
+			border: 2px solid black;
+			background: grey;
+		}
+		
+	</style>
+</head>
+<body>
+
+	<div class="container">
+		<div class="c1">
+			<div class="circle-c1"></div>
+		</div>
+		<div class="c2">
+			<div class="box1"></div>
+			<div class="box2"></div>
+
+		</div>
+		<div class="c3">
+			<div class="circle1-c3"></div>
+			<div class="circle2-c3"></div>
+		</div>
+	</div>
+	
+</body>
+</html>

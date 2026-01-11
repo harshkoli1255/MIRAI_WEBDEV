@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .name{
+            border: 2px solid black;
+            font-size: large;
+        }
+        .name::before{
+            content: "Harsh ";
+        }
+        /* .name::after{
+            content: " Harsh";
+        } */
+
+        .parent{
+            border: 5px solid black;
+
+        }
+        .parent::after{
+            content: "";
+            display: block;
+            clear: both;
+        }
+        .child1{
+            width: 200px;
+            height: 200px;
+            border: 2px solid blue;
+            float: left;
+        }
+        .child2{
+            width: 200px;
+            height: 200px;
+            border: 2px solid red;
+            float: right;
+        }
+        /* .fix{
+            clear: both;
+        } */
+    </style>
+</head>
+<body>
+    <!-- <p class="name">Koli</p> -->
+     <div class="parent">
+        <div class="child1"></div>
+        <div class="child2"></div>
+        <!-- <div class="fix"></div> -->
+     </div>
+</body>
+</html>
