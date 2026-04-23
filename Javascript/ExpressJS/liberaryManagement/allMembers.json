@@ -1,0 +1,108 @@
+[
+  {
+    "member_id": "m1a2b3c4-1111-4a11-aaaa-123456789001",
+    "member_name": "Rahul Sharma",
+    "books_issued_count": 1,
+    "books": [
+      {
+        "book_id": "c2a9b3d4-8f5e-4a11-b2c3-2d4e6f8a1023",
+        "days_issued": 5
+      }
+    ]
+  },
+  {
+    "member_id": "m2b3c4d5-2222-4b22-bbbb-234567890112",
+    "member_name": "Priya Verma",
+    "books_issued_count": 1,
+    "books": [
+      {
+        "book_id": "b7f4a8c9-d0e1-4f66-a7b8-7c9d1e3f6078",
+        "days_issued": 3
+      }
+    ]
+  },
+  {
+    "member_id": "m3c4d5e6-3333-4c33-cccc-345678901223",
+    "member_name": "Amit Patel",
+    "books_issued_count": 3,
+    "books": [
+      {
+        "book_id": "c8a5b9d0-e1f2-4077-b8c9-8d0e2f4a7089",
+        "days_issued": 10
+      },
+      {
+        "book_id": "b7f4a8c9-d0e1-4f66-a7b8-7c9d1e3f6078",
+        "days_issued": 7
+      },
+      {
+        "book_id": "b7f4a8c9-d0e1-4f66-a7b8-7c9d1e3f6078",
+        "days_issued": 1
+      }
+    ]
+  },
+  {
+    "member_id": "m4d5e6f7-4444-4d44-dddd-456789012334",
+    "member_name": "Sneha Reddy",
+    "books_issued_count": 1,
+    "books": [
+      {
+        "book_id": "f5d2e6a7-b8c9-4d44-e5f6-5a7b9c1d4056",
+        "days_issued": 6
+      }
+    ]
+  },
+  {
+    "member_id": "m5e6f7g8-5555-4e55-eeee-567890123445",
+    "member_name": "Arjun Singh",
+    "books_issued_count": 7,
+    "books": [
+      {
+        "book_id": "d9b6c0e1-f2a3-4188-c9d0-9e1f3a5b8090",
+        "days_issued": 15
+      },
+      {
+        "book_id": "b7f4a8c9-d0e1-4f66-a7b8-7c9d1e3f6078",
+        "days_issued": 1
+      }
+    ]
+  },
+  {
+    "member_id": "m6f7g8h9-6666-4f66-ffff-678901234556",
+    "member_name": "Neha Gupta",
+    "books_issued_count": 1,
+    "books": [
+      {
+        "book_id": "f5d2e6a7-b8c9-4d44-e5f6-5a7b9c1d4056",
+        "days_issued": 11
+      }
+    ]
+  },
+  {
+    "member_id": "m7g8h9i0-7777-4077-gggg-789012345667",
+    "member_name": "Rohit Kumar",
+    "books_issued_count": 0,
+    "books": []
+  },
+  {
+    "member_id": "m8h9i0j1-8888-4188-hhhh-890123456778",
+    "member_name": "Ananya Das",
+    "books_issued_count": 1,
+    "books": [
+      {
+        "book_id": "e4c1d5f6-a7b8-4c33-d4e5-4f6a8b0c3045",
+        "days_issued": 5
+      }
+    ]
+  },
+  {
+    "member_id": "m10j1k2l3-1010-4300-jjjj-012345678990",
+    "member_name": "Harsh Koli",
+    "books_issued_count": 1,
+    "books": [
+      {
+        "book_id": "e0c7d1f2-a3b4-4299-d0e1-af2a4b6c9011",
+        "days_issued": 6
+      }
+    ]
+  }
+]

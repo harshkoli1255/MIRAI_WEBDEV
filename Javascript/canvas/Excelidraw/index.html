@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-direction: column;
+            justify-content: center;
+
+        }
+        #canvas {
+            border: 2px solid black;
+            box-shadow: 0 0 10px black;
+        }
+        .colors {
+            display: flex;
+            width: 200px;
+            /* border: 2px solid black; */
+            justify-content: space-around;
+            height: 50px;
+            align-items: center;
+        }
+        .color {
+            width: 30px;
+            height: 30px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .red {
+            background-color: red;
+        }
+        .blue {
+            background-color: blue;
+        }
+        .green {
+            background-color: green;
+        }
+
+    </style> 
+</head>
+<body>
+    <h1>Exclidraw</h1>
+    <canvas id="canvas"></canvas>
+
+    <div class="btns">
+        <button id="clear">Clear</button>
+        <button id="undo">Undo</button>       
+        <div class="colors">
+            <div class="color red" id="red"></div>
+            <div class="color blue" id="blue"></div>
+            <div class="color green" id="green"></div>
+            <input id="colorPicker" type="color">
+        </div>
+    </div>
+</body>
+    <script src="script.js"></script>
+</html>

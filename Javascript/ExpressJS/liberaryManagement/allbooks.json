@@ -1,0 +1,103 @@
+[
+  {
+    "book_id": "b1f8a1c2-7d4a-4e91-9a2e-1c3d5e7f9012",
+    "book_name": "To Kill a Mockingbird",
+    "author_name": "Harper Lee",
+    "img": "https://m.media-amazon.com/images/I/91SpClgnqDL._AC_UF1000,1000_QL80_.jpg",
+    "stock_left": 11,
+    "issued_to_members": [
+      "m6f7g8h9-6666-4f66-ffff-678901234556"
+    ]
+  },
+  {
+    "book_id": "c2a9b3d4-8f5e-4a11-b2c3-2d4e6f8a1023",
+    "book_name": "1984",
+    "author_name": "George Orwell",
+    "img": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTKzGQgE0uX_RrHCaOOAj24BfCj0HdCMcYsiGoY5IZVmOBbKw9J0MJU_zFDq_3xdJQK8eEIp6hJ8G_nhP8wTEYeBkbE9O1k19bRyCVk9wUfE9VldB1vIt6gGg",
+    "stock_left": 7,
+    "issued_to_members": [
+      "m1a2b3c4-1111-4a11-aaaa-123456789001"
+    ]
+  },
+  {
+    "book_id": "d3b0c4e5-9a6f-4b22-c3d4-3e5f7a9b2034",
+    "book_name": "The Great Gatsby",
+    "author_name": "F. Scott Fitzgerald",
+    "img": "https://covers.openlibrary.org/b/id/7222246-L.jpg",
+    "stock_left": 2,
+    "issued_to_members": [
+      "m6f7g8h9-6666-4f66-ffff-678901234556",
+      "m9i0j1k2-9999-4299-iiii-901234567889"
+    ]
+  },
+  {
+    "book_id": "e4c1d5f6-a7b8-4c33-d4e5-4f6a8b0c3045",
+    "book_name": "Moby Dick",
+    "author_name": "Herman Melville",
+    "img": "https://covers.openlibrary.org/b/id/5552226-L.jpg",
+    "stock_left": 3,
+    "issued_to_members": [
+      "m8h9i0j1-8888-4188-hhhh-890123456778"
+    ]
+  },
+  {
+    "book_id": "f5d2e6a7-b8c9-4d44-e5f6-5a7b9c1d4056",
+    "book_name": "Pride and Prejudice",
+    "author_name": "Jane Austen",
+    "img": "https://covers.openlibrary.org/b/id/8091016-L.jpg",
+    "stock_left": 8,
+    "issued_to_members": [
+      "m4d5e6f7-4444-4d44-dddd-456789012334",
+      "m6f7g8h9-6666-4f66-ffff-678901234556"
+    ]
+  },
+  {
+    "book_id": "a6e3f7b8-c9d0-4e55-f6a7-6b8c0d2e5067",
+    "book_name": "The Hobbit",
+    "author_name": "J.R.R. Tolkien",
+    "img": "https://covers.openlibrary.org/b/id/6979861-L.jpg",
+    "stock_left": 9,
+    "issued_to_members": []
+  },
+  {
+    "book_id": "b7f4a8c9-d0e1-4f66-a7b8-7c9d1e3f6078",
+    "book_name": "Atomic Habits",
+    "author_name": "James Clear",
+    "img": "https://m.media-amazon.com/images/I/91bYsX41DVL.jpg",
+    "stock_left": 1,
+    "issued_to_members": [
+      "m5e6f7g8-5555-4e55-eeee-567890123445",
+      "m3c4d5e6-3333-4c33-cccc-345678901223"
+    ]
+  },
+  {
+    "book_id": "c8a5b9d0-e1f2-4077-b8c9-8d0e2f4a7089",
+    "book_name": "Sapiens",
+    "author_name": "Yuval Noah Harari",
+    "img": "https://m.media-amazon.com/images/I/713jIoMO3UL.jpg",
+    "stock_left": 9,
+    "issued_to_members": [
+      "m3c4d5e6-3333-4c33-cccc-345678901223"
+    ]
+  },
+  {
+    "book_id": "d9b6c0e1-f2a3-4188-c9d0-9e1f3a5b8090",
+    "book_name": "Clean Code",
+    "author_name": "Robert C. Martin",
+    "img": "https://m.media-amazon.com/images/I/41SH-SvWPxL.jpg",
+    "stock_left": 4,
+    "issued_to_members": [
+      "m5e6f7g8-5555-4e55-eeee-567890123445"
+    ]
+  },
+  {
+    "book_id": "e0c7d1f2-a3b4-4299-d0e1-af2a4b6c9011",
+    "book_name": "The Pragmatic Programmer",
+    "author_name": "Andrew Hunt",
+    "img": "https://m.media-amazon.com/images/I/518FqJvR9aL.jpg",
+    "stock_left": 5,
+    "issued_to_members": [
+      "m10j1k2l3-1010-4300-jjjj-012345678990"
+    ]
+  }
+]
