@@ -12,9 +12,11 @@
   "dependencies": {
     "@google/genai": "^1.48.0",
     "axios": "^1.15.0",
+    "cookie-parser": "^1.4.7",
     "ejs": "^5.0.1",
     "express": "^5.2.1",
-    "uuid": "^13.0.0"
+    "mongoose": "^9.6.1",
+    "uuid": "^14.0.0"
   },
   "type": "commonjs"
 }
